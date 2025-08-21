@@ -1,17 +1,14 @@
 import mongoose from "mongoose";
 
-let isConnected = false;
-
 export const connectDB = async () => {
-  if (isConnected) return;
-
   try {
+    console.log("Connecting to:", process.env.MONGODB_URI);
     await mongoose.connect(process.env.MONGODB_URI, {
       dbName: "carhub",
     });
-    isConnected = true;
-    console.log("✅ MongoDB Connected");
+    console.log("✅ MongoDB connected!");
   } catch (err) {
-    console.error("❌ MongoDB Error:", err);
+    console.error("❌ MongoDB connection error:", err);
+    throw err;
   }
 };
