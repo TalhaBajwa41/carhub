@@ -1,196 +1,212 @@
 'use client';
-
 import React, { useState, useEffect } from 'react';
+import { Search, Menu, X, Car, Zap, Shield, Award } from 'lucide-react';
 
-const CarHubHeader = () => {
-  const [scrollY, setScrollY] = useState(0);
+export default function CarHubHeader() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const carCategories = [
-    { icon: '🏎️', name: 'Sports Cars', type: 'High Performance' },
-    { icon: '🚙', name: 'SUVs', type: 'Family & Adventure' },
-    { icon: '⚡', name: 'Electric', type: 'Future Ready' }
-  ];
-
-  const floatingElements = Array.from({ length: 9 }, (_, i) => ({
-    id: i,
-    left: `${10 + i * 10}%`,
-    delay: -5 - i * 5
-  }));
+  const navItems = [<a href="/buy"> buy</a>, 'Sell', 'Finance', 'Reviews', 'News'];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-slate-800 to-blue-900 overflow-hidden relative">
-      {/* Animated Background */}
-      <div 
-        className="absolute inset-0 opacity-30"
-        style={{
-          background: `
-            radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
-            radial-gradient(circle at 80% 20%, rgba(255, 119, 48, 0.3) 0%, transparent 50%),
-            radial-gradient(circle at 40% 40%, rgba(120, 119, 198, 0.2) 0%, transparent 50%)
-          `,
-          animation: 'float 20s ease-in-out infinite'
-        }}
-      />
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden">
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500 rounded-full mix-blend-multiply filter blur-xl opacity-10 animate-spin"></div>
+      </div>
 
       {/* Navigation */}
-      <nav className="relative z-50 flex justify-between items-center p-8 backdrop-blur-lg bg-black/50">
-        <div className="text-3xl font-extrabold text-white tracking-tight">
-          Auto<span className="bg-gradient-to-r from-orange-400 to-purple-500 bg-clip-text text-transparent">Verse</span>
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled ? 'bg-slate-900/95 backdrop-blur-md shadow-xl' : 'bg-transparent'
+      }`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            {/* Logo */}
+            <div className="flex items-center space-x-2 group cursor-pointer">
+              <div className="relative">
+                <Car className="h-8 w-8 text-cyan-400 group-hover:text-cyan-300 transition-colors duration-300" />
+                <div className="absolute inset-0 bg-cyan-400 rounded-full blur-lg opacity-30 group-hover:opacity-50 transition-opacity duration-300"></div>
+              </div>
+              <span className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                CarHub
+              </span>
+            </div>
+
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center space-x-8">
+              {navItems.map((item, index) => (
+                <a
+                  key={item}
+                  href="#"
+                  className="text-gray-300 hover:text-white transition-all duration-300 relative group py-2"
+                  style={{ animationDelay: `${index * 100}ms` }}
+                >
+                  {item}
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-400 group-hover:w-full transition-all duration-300"></span>
+                </a>
+              ))}
+            </div>
+
+            {/* Search and Menu */}
+            <div className="flex items-center space-x-4">
+              <button className="p-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300">
+                <Search className="h-5 w-5" />
+              </button>
+              <button
+                className="md:hidden p-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+              >
+                {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+            </div>
+          </div>
         </div>
-        
-        <ul className="hidden md:flex space-x-10">
-          {['Home', 'Cars', 'Services', 'About', 'Contact'].map((item) => (
-            <li key={item}>
-              <a 
-                href={`#${item.toLowerCase()}`}
-                className="text-white/80 hover:text-white font-medium transition-all duration-300 relative group hover:-translate-y-1"
+
+        {/* Mobile Menu */}
+        <div className={`md:hidden transition-all duration-500 overflow-hidden ${
+          isMenuOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'
+        }`}>
+          <div className="px-4 py-4 space-y-2 bg-slate-900/95 backdrop-blur-md">
+            {navItems.map((item, index) => (
+              <a
+                key={item}
+                href="#"
+                className="block px-4 py-3 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
+                style={{ animationDelay: `${index * 50}ms` }}
               >
                 {item}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-orange-400 to-purple-500 transition-all duration-300 group-hover:w-full" />
               </a>
-            </li>
-          ))}
-        </ul>
-        
-        <button className="bg-gradient-to-r from-orange-400 to-purple-500 text-white px-6 py-3 rounded-full font-semibold shadow-lg shadow-orange-400/30 hover:shadow-orange-400/40 hover:-translate-y-1 transition-all duration-300">
-          Get Started
-        </button>
-      </nav>
-
-      {/* Hero Section */}
-      <div className="flex flex-col lg:flex-row items-center min-h-[85vh] px-8 relative z-10">
-        <div 
-          className="flex-1 max-w-2xl text-center lg:text-left"
-          style={{
-            transform: `translateY(${scrollY * 0.1}px)`
-          }}
-        >
-          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-lg px-4 py-2 rounded-full text-white/90 text-sm mb-8 border border-white/10">
-            <span className="text-xl">🚀</span>
-            New Experience Available
-          </div>
-          
-          <h1 className="text-5xl lg:text-7xl font-black leading-tight mb-6 bg-gradient-to-r from-white via-purple-400 to-orange-400 bg-clip-text text-transparent tracking-tight">
-            Discover Your Dream Car
-          </h1>
-          
-          <p className="text-xl text-white/80 mb-10 leading-relaxed">
-            Experience the future of automotive excellence with our curated collection of premium vehicles, cutting-edge technology, and unparalleled service.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
-            <button className="bg-gradient-to-r from-orange-400 to-purple-500 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg shadow-orange-400/30 hover:shadow-orange-400/40 hover:-translate-y-1 transition-all duration-300">
-              Explore Collection
-            </button>
-            <button className="bg-white/10 backdrop-blur-lg text-white px-8 py-4 rounded-full font-semibold text-lg border border-white/20 hover:bg-white/20 hover:-translate-y-1 transition-all duration-300">
-              Watch Demo
-            </button>
-          </div>
-        </div>
-
-        {/* 3D Car Showcase */}
-        <div 
-          className="flex-1 flex justify-center items-center mt-16 lg:mt-0"
-          style={{
-            transform: `translateY(${scrollY * -0.1}px)`
-          }}
-        >
-          <div className="relative w-full max-w-2xl h-96 perspective-1000">
-            {carCategories.map((car, index) => (
-              <div
-                key={index}
-                className="absolute w-72 h-44 bg-white/10 backdrop-blur-xl rounded-3xl border border-white/20 p-6 cursor-pointer transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-orange-400/30 group"
-                style={{
-                  top: `${index * 60}px`,
-                  left: `${index === 0 ? 0 : index === 1 ? 160 : 80}px`,
-                  transform: `rotateY(${index === 0 ? -15 : index === 1 ? 0 : 15}deg) rotateX(${index === 1 ? -5 : 5}deg)`,
-                  zIndex: 3 - index
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'rgba(255, 119, 48, 0.15)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)';
-                }}
-              >
-                <div className="w-16 h-16 bg-gradient-to-r from-orange-400 to-purple-500 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                  {car.icon}
-                </div>
-                <h3 className="text-white font-bold text-xl mb-2">{car.name}</h3>
-                <p className="text-white/60 text-sm">{car.type}</p>
-              </div>
             ))}
           </div>
         </div>
+      </nav>
+
+      {/* Hero Section */}
+      <div className="relative z-10 pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center animate-fade-in">
+            {/* Main Heading */}
+            <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 animate-slide-up">
+              Find Your
+              <span className="block bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent animate-gradient">
+                Dream Car
+              </span>
+            </h1>
+            
+            <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto animate-slide-up delay-300">
+              Discover thousands of premium vehicles from trusted dealers and private sellers
+            </p>
+
+            {/* Search Bar */}
+            <div className="max-w-2xl mx-auto mb-12 animate-slide-up delay-500">
+              <div className="relative">
+                <input
+                  type="text"
+                  placeholder="Search by make, model, or year..."
+                  className="w-full px-6 py-4 pr-12 text-lg bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-300"
+                />
+                <button className="absolute right-2 top-1/2 transform -translate-y-1/2 p-2 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 rounded-xl transition-all duration-300 hover:scale-110">
+                  <Search className="h-5 w-5 text-white" />
+                </button>
+              </div>
+            </div>
+
+            {/* Feature Cards */}
+            <div className="grid md:grid-cols-3 gap-6 mb-16">
+              {[
+                { icon: Zap, title: 'Instant Search', desc: 'Find cars in seconds' },
+                { icon: Shield, title: 'Verified Dealers', desc: 'Trusted sellers only' },
+                { icon: Award, title: 'Best Prices', desc: 'Guaranteed fair deals' }
+              ].map((feature, index) => (
+                <div
+                  key={feature.title}
+                  className="group p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 hover:bg-white/20 transition-all duration-500 hover:scale-105 animate-fade-in-up"
+                  style={{ animationDelay: `${800 + index * 200}ms` }}
+                >
+                  <div className="relative mb-4">
+                    <feature.icon className="h-8 w-8 text-cyan-400 mx-auto group-hover:text-cyan-300 transition-colors duration-300" />
+                    <div className="absolute inset-0 bg-cyan-400 rounded-full blur-lg opacity-20 group-hover:opacity-40 transition-opacity duration-300"></div>
+                  </div>
+                  <h3 className="text-xl font-semibold text-white mb-2">{feature.title}</h3>
+                  <p className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300">{feature.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up delay-1000">
+              <button className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-semibold rounded-2xl transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/25">
+                Browse Cars
+              </button>
+              <button className="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 text-white font-semibold rounded-2xl hover:bg-white/20 transition-all duration-300 hover:scale-105">
+                Sell Your Car
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Floating Particles */}
-      <div className="absolute inset-0 pointer-events-none">
-        {floatingElements.map((element) => (
-          <div
-            key={element.id}
-            className={`absolute w-2 h-2 rounded-full ${
-              element.id % 2 === 0 ? 'bg-orange-400/60' : 'bg-purple-400/60'
-            }`}
-            style={{
-              left: element.left,
-              animation: `floatParticle ${element.id % 2 === 0 ? 15 : 20}s infinite linear`,
-              animationDelay: `${element.delay}s`
-            }}
-          />
-        ))}
+      {/* Floating Car Animation */}
+      <div className="absolute bottom-10 right-10 animate-bounce">
+        <div className="relative">
+          <Car className="h-16 w-16 text-cyan-400/50" />
+          <div className="absolute inset-0 bg-cyan-400 rounded-full blur-xl opacity-20 animate-ping"></div>
+        </div>
       </div>
 
+      {/* Custom Animations */}
       <style jsx>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          33% { transform: translateY(-20px) rotate(1deg); }
-          66% { transform: translateY(10px) rotate(-1deg); }
+        @keyframes fade-in {
+          from { opacity: 0; }
+          to { opacity: 1; }
         }
-
-        @keyframes floatParticle {
-          0% {
-            transform: translateY(100vh) rotate(0deg);
-            opacity: 0;
-          }
-          10% {
-            opacity: 1;
-          }
-          90% {
-            opacity: 1;
-          }
-          100% {
-            transform: translateY(-100px) rotate(360deg);
-            opacity: 0;
-          }
+        
+        @keyframes slide-up {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
         }
-
-        .perspective-1000 {
-          perspective: 1000px;
+        
+        @keyframes fade-in-up {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
         }
-
-        @media (max-width: 768px) {
-          .perspective-1000 > div {
-            position: relative !important;
-            transform: none !important;
-            margin-bottom: 1rem;
-            left: 0 !important;
-            top: 0 !important;
-            width: 100% !important;
-            max-width: 280px;
-            margin-left: auto;
-            margin-right: auto;
-          }
+        
+        @keyframes gradient {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
         }
+        
+        .animate-fade-in {
+          animation: fade-in 1s ease-out;
+        }
+        
+        .animate-slide-up {
+          animation: slide-up 1s ease-out;
+        }
+        
+        .animate-fade-in-up {
+          animation: fade-in-up 1s ease-out;
+        }
+        
+        .animate-gradient {
+          background-size: 200% 200%;
+          animation: gradient 3s ease infinite;
+        }
+        
+        .delay-300 { animation-delay: 300ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-1000 { animation-delay: 1000ms; }
       `}</style>
     </div>
   );
-};
-
-export default CarHubHeader;
+}

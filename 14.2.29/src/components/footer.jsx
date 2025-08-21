@@ -1,363 +1,280 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { 
+  Car, 
+  Mail, 
+  Phone, 
+  MapPin, 
+  Facebook, 
+  Twitter, 
+  Instagram, 
+  Youtube,
+  ArrowUp,
+  Shield,
+  Award,
+  Users,
+  Heart,
+  ChevronRight
+} from 'lucide-react';
 
-const CarHubFooter = () => {
+export default function CarHubFooter() {
+  const [isVisible, setIsVisible] = useState(false);
   const [email, setEmail] = useState('');
-  const [isSubscribed, setIsSubscribed] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const footerElement = document.getElementById('footer');
+      if (footerElement) {
+        const footerTop = footerElement.offsetTop;
+        const scrollPosition = window.scrollY + window.innerHeight;
+        setIsVisible(scrollPosition > footerTop - 100);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleNewsletterSubmit = () => {
-    if (email.trim() && email.includes('@')) {
-      setIsSubscribed(true);
-      setEmail('');
-      setTimeout(() => setIsSubscribed(false), 3000);
-    }
+    console.log('Newsletter subscription:', email);
+    setEmail('');
   };
 
   const footerLinks = {
-    'Explore': [
-      { name: 'New Cars', href: '#new-cars' },
-      { name: 'Used Cars', href: '#used-cars' },
-      { name: 'Electric Vehicles', href: '#electric' },
-      { name: 'Luxury Collection', href: '#luxury' },
-      { name: 'Special Offers', href: '#offers' }
-    ],
-    'Services': [
-      { name: 'Vehicle Financing', href: '#financing' },
-      { name: 'Insurance', href: '#insurance' },
-      { name: 'Maintenance', href: '#maintenance' },
-      { name: 'Trade-In', href: '#trade-in' },
-      { name: 'Extended Warranty', href: '#warranty' }
-    ],
-    'Support': [
-      { name: 'Customer Service', href: '#support' },
-      { name: 'FAQ', href: '#faq' },
-      { name: 'Booking', href: '#booking' },
-      { name: 'Service Centers', href: '#centers' },
-      { name: 'Roadside Assistance', href: '#roadside' }
-    ],
-    'Company': [
-      { name: 'About Us', href: '#about' },
-      { name: 'Careers', href: '#careers' },
-      { name: 'Press', href: '#press' },
-      { name: 'Investor Relations', href: '#investors' },
-      { name: 'Sustainability', href: '#sustainability' }
-    ]
+    'Buy Cars': ['New Cars', 'Used Cars', 'Certified Pre-Owned', 'Electric Vehicles', 'Luxury Cars'],
+    'Sell Cars': ['Sell Your Car', 'Get Valuation', 'Trade-In', 'Instant Offer', 'Selling Tips'],
+    'Services': ['Car Loans', 'Insurance', 'Extended Warranty', 'Maintenance', 'Roadside Assistance'],
+    'Company': ['About Us', 'Careers', 'Press', 'Investor Relations', 'Contact Us']
   };
 
-  const socialLinks = [
-    { icon: '📘', name: 'Facebook', href: '#facebook', color: 'hover:text-blue-400' },
-    { icon: '🐦', name: 'Twitter', href: '#twitter', color: 'hover:text-sky-400' },
-    { icon: '📷', name: 'Instagram', href: '#instagram', color: 'hover:text-pink-400' },
-    { icon: '💼', name: 'LinkedIn', href: '#linkedin', color: 'hover:text-blue-300' },
-    { icon: '📺', name: 'YouTube', href: '#youtube', color: 'hover:text-red-400' },
-    { icon: '💬', name: 'TikTok', href: '#tiktok', color: 'hover:text-white' }
-  ];
-
-  const achievements = [
-    { number: '50K+', label: 'Happy Customers' },
-    { number: '15+', label: 'Years Experience' },
-    { number: '500+', label: 'Car Models' },
-    { number: '25+', label: 'Service Centers' }
-  ];
-
-  const certifications = [
-    { name: 'ISO 9001', description: 'Quality Management' },
-    { name: 'BBB A+', description: 'Better Business Bureau' },
-    { name: 'ASE', description: 'Automotive Service Excellence' },
-    { name: 'NADA', description: 'National Automobile Dealers' }
+  const stats = [
+    { icon: Car, number: '50K+', label: 'Cars Listed' },
+    { icon: Users, number: '1M+', label: 'Happy Customers' },
+    { icon: Shield, number: '99.9%', label: 'Trust Score' },
+    { icon: Award, number: '500+', label: 'Dealer Partners' }
   ];
 
   return (
-    <footer className="bg-gradient-to-b from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255, 119, 48, 0.1) 0%, transparent 50%),
-                           radial-gradient(circle at 75% 75%, rgba(120, 119, 198, 0.1) 0%, transparent 50%)`
-        }} />
+    <footer 
+      id="footer"
+      className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white overflow-hidden"
+    >
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-cyan-500 rounded-full mix-blend-multiply filter blur-xl opacity-10 animate-pulse"></div>
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-10 animate-pulse"></div>
+        <div className="absolute top-1/2 left-1/4 w-60 h-60 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-10 animate-spin"></div>
       </div>
 
-      {/* Newsletter Section */}
-      <div className="relative z-10 bg-gradient-to-r from-orange-400/10 to-purple-500/10 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-8 py-16">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="text-center lg:text-left">
-              <h3 className="text-3xl font-bold mb-4 bg-gradient-to-r from-orange-400 to-purple-500 bg-clip-text text-transparent">
-                Stay in the Fast Lane
-              </h3>
-              <p className="text-xl text-gray-300 max-w-md">
-                Get the latest car news, exclusive deals, and insider updates delivered to your inbox.
-              </p>
-            </div>
-            
-            <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
-                className="flex-1 bg-white/10 backdrop-blur-lg border border-white/20 rounded-full px-6 py-4 text-white placeholder-gray-400 focus:outline-none focus:border-orange-400 transition-colors"
-              />
-              <button
-                onClick={handleNewsletterSubmit}
-                className="bg-gradient-to-r from-orange-400 to-purple-500 text-white px-8 py-4 rounded-full font-semibold hover:shadow-lg hover:shadow-orange-400/30 transition-all duration-300 whitespace-nowrap"
-              >
-                {isSubscribed ? 'Subscribed! ✓' : 'Subscribe'}
-              </button>
-            </div>
+      {/* Stats Section */}
+      <div className="relative z-10 py-16 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {stats.map((stat, index) => {
+              const IconComponent = stat.icon;
+              return (
+                <div
+                  key={stat.label}
+                  className={`text-center group transition-all duration-500 ${
+                    isVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-4'
+                  }`}
+                  style={{ transitionDelay: `${index * 200}ms` }}
+                >
+                  <div className="relative mb-4">
+                    <IconComponent className="h-8 w-8 text-cyan-400 mx-auto group-hover:text-cyan-300 transition-colors duration-300" />
+                    <div className="absolute inset-0 bg-cyan-400 rounded-full blur-lg opacity-20 group-hover:opacity-40 transition-opacity duration-300"></div>
+                  </div>
+                  <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent mb-2">
+                    {stat.number}
+                  </div>
+                  <div className="text-gray-400 text-sm md:text-base">{stat.label}</div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
 
       {/* Main Footer Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 mb-16">
-          {/* Company Info */}
-          <div className="lg:col-span-2">
-            <div className="text-3xl font-extrabold text-white tracking-tight mb-6">
-              Auto<span className="bg-gradient-to-r from-orange-400 to-purple-500 bg-clip-text text-transparent">Verse</span>
-            </div>
-            <p className="text-gray-400 mb-6 leading-relaxed">
-              Leading the automotive industry with innovative solutions, premium vehicles, and exceptional customer service since 2009.
-            </p>
+      <div className="relative z-10 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             
-            {/* Contact Info */}
-            <div className="space-y-3 mb-8">
-              <div className="flex items-center text-gray-300">
-                <span className="text-orange-400 mr-3">📍</span>
-                <span>123 Auto Boulevard, Car City, CC 12345</span>
-              </div>
-              <div className="flex items-center text-gray-300">
-                <span className="text-orange-400 mr-3">📞</span>
-                <span>(555) 123-CARS</span>
-              </div>
-              <div className="flex items-center text-gray-300">
-                <span className="text-orange-400 mr-3">✉️</span>
-                <span>info@autoverse.com</span>
-              </div>
-              <div className="flex items-center text-gray-300">
-                <span className="text-orange-400 mr-3">🕒</span>
-                <span>Mon-Sat: 8AM-8PM, Sun: 10AM-6PM</span>
+            {/* Brand Section */}
+            <div className="lg:col-span-4">
+              <div
+                className={`transition-all duration-500 ${
+                  isVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-6'
+                }`}
+              >
+                {/* Logo */}
+                <div className="flex items-center space-x-2 mb-6 group cursor-pointer">
+                  <div className="relative">
+                    <Car className="h-10 w-10 text-cyan-400 group-hover:text-cyan-300 transition-colors duration-300" />
+                    <div className="absolute inset-0 bg-cyan-400 rounded-full blur-lg opacity-30 group-hover:opacity-50 transition-opacity duration-300"></div>
+                  </div>
+                  <span className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                    CarHub
+                  </span>
+                </div>
+
+                <p className="text-gray-300 mb-6 text-lg leading-relaxed">
+                  Your trusted partner in finding the perfect vehicle. We connect buyers and sellers 
+                  with premium cars and exceptional service.
+                </p>
+
+                {/* Contact Info */}
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-3 text-gray-400 hover:text-white transition-colors duration-300">
+                    <Phone className="h-5 w-5 text-cyan-400" />
+                    <span>+1 (555) 123-4567</span>
+                  </div>
+                  <div className="flex items-center space-x-3 text-gray-400 hover:text-white transition-colors duration-300">
+                    <Mail className="h-5 w-5 text-cyan-400" />
+                    <span>hello@carhub.com</span>
+                  </div>
+                  <div className="flex items-center space-x-3 text-gray-400 hover:text-white transition-colors duration-300">
+                    <MapPin className="h-5 w-5 text-cyan-400" />
+                    <span>123 Auto Street, Car City, CC 12345</span>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Social Links */}
-            <div className="flex space-x-4">
-              {socialLinks.map((social, index) => (
-                <a
-                  key={index}
-                  href={social.href}
-                  className={`w-12 h-12 bg-white/10 backdrop-blur-lg rounded-full flex items-center justify-center text-xl border border-white/20 ${social.color} hover:scale-110 hover:border-orange-400/50 transition-all duration-300`}
-                  title={social.name}
-                >
-                  {social.icon}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Footer Links */}
-          {Object.entries(footerLinks).map(([category, links]) => (
-            <div key={category}>
-              <h5 className="font-bold text-white mb-6 text-lg">{category}</h5>
-              <ul className="space-y-3">
-                {links.map((link, index) => (
-                  <li key={index}>
-                    <a 
-                      href={link.href}
-                      className="text-gray-400 hover:text-orange-400 transition-colors duration-300 flex items-center group"
-                    >
-                      <span className="w-0 group-hover:w-2 h-0.5 bg-orange-400 mr-0 group-hover:mr-2 transition-all duration-300"></span>
-                      {link.name}
-                    </a>
-                  </li>
+            {/* Links Sections */}
+            <div className="lg:col-span-6">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                {Object.entries(footerLinks).map(([category, links], categoryIndex) => (
+                  <div
+                    key={category}
+                    className={`transition-all duration-500 ${
+                      isVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-4'
+                    }`}
+                    style={{ transitionDelay: `${200 + categoryIndex * 100}ms` }}
+                  >
+                    <h3 className="text-xl font-semibold mb-4 text-white">{category}</h3>
+                    <ul className="space-y-3">
+                      {links.map((link) => (
+                        <li key={link}>
+                          <a
+                            href="#"
+                            className="text-gray-400 hover:text-white transition-all duration-300 flex items-center group"
+                          >
+                            <ChevronRight className="h-3 w-3 mr-1 opacity-0 group-hover:opacity-100 transition-all duration-300 transform -translate-x-2 group-hover:translate-x-0" />
+                            <span className="group-hover:translate-x-1 transition-transform duration-300">
+                              {link}
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        {/* Achievements Section */}
-        <div className="border-t border-white/10 pt-12 mb-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {achievements.map((achievement, index) => (
-              <div key={index} className="text-center group">
-                <div className="text-4xl font-black bg-gradient-to-r from-orange-400 to-purple-500 bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
-                  {achievement.number}
-                </div>
-                <div className="text-gray-400 font-medium">{achievement.label}</div>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Certifications */}
-        <div className="border-t border-white/10 pt-12 mb-12">
-          <h4 className="text-center text-xl font-bold text-white mb-8">
-            Trusted & Certified
-          </h4>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {certifications.map((cert, index) => (
-              <div key={index} className="bg-white/5 backdrop-blur-lg rounded-2xl p-4 border border-white/10 text-center hover:border-orange-400/30 transition-all duration-300 group">
-                <div className="w-12 h-12 bg-gradient-to-r from-orange-400 to-purple-500 rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
-                  ✓
-                </div>
-                <h5 className="font-bold text-white text-sm mb-1">{cert.name}</h5>
-                <p className="text-gray-400 text-xs">{cert.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Emergency Services */}
-        <div className="bg-gradient-to-r from-red-900/20 to-orange-900/20 rounded-3xl p-8 mb-12 border border-red-400/20">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="text-center md:text-left">
-              <h4 className="text-2xl font-bold text-white mb-2 flex items-center justify-center md:justify-start">
-                <span className="text-3xl mr-3">🚨</span>
-                24/7 Emergency Roadside Assistance
-              </h4>
-              <p className="text-gray-300">
-                Stuck on the road? Our emergency team is always ready to help you get back on track.
-              </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a href="tel:555-911-HELP" className="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-full font-semibold transition-colors duration-300 text-center">
-                📞 Emergency: (555) 911-HELP
-              </a>
-              <button className="border border-red-400 text-red-400 hover:bg-red-400 hover:text-white px-6 py-3 rounded-full font-semibold transition-all duration-300">
-                Track Service
-              </button>
-            </div>
-          </div>
-        </div>
 
-        {/* App Download Section */}
-        <div className="bg-gradient-to-r from-purple-900/20 to-blue-900/20 rounded-3xl p-8 mb-12 border border-purple-400/20">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="text-center lg:text-left">
-              <h4 className="text-2xl font-bold text-white mb-4">
-                📱 Get the AutoVerse Mobile App
-              </h4>
-              <p className="text-gray-300 mb-6 max-w-md">
-                Browse cars, schedule services, track maintenance, and manage your account on the go.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <button className="bg-black hover:bg-gray-800 text-white px-6 py-3 rounded-2xl font-semibold transition-colors duration-300 flex items-center justify-center">
-                  <span className="text-2xl mr-3">🍎</span>
-                  <div className="text-left">
-                    <div className="text-xs text-gray-400">Download on the</div>
-                    <div className="font-bold">App Store</div>
+            {/* Newsletter Section */}
+            <div className="lg:col-span-2">
+              <div
+                className={`transition-all duration-500 ${
+                  isVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-6'
+                }`}
+                style={{ transitionDelay: '600ms' }}
+              >
+                <h3 className="text-xl font-semibold mb-4 text-white">Stay Updated</h3>
+                <p className="text-gray-400 mb-6">
+                  Get the latest car deals and news delivered to your inbox.
+                </p>
+                
+                <div className="space-y-4">
+                  <div className="relative">
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Enter your email"
+                      className="w-full px-4 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-300"
+                    />
                   </div>
-                </button>
-                <button className="bg-black hover:bg-gray-800 text-white px-6 py-3 rounded-2xl font-semibold transition-colors duration-300 flex items-center justify-center">
-                  <span className="text-2xl mr-3">🤖</span>
-                  <div className="text-left">
-                    <div className="text-xs text-gray-400">Get it on</div>
-                    <div className="font-bold">Google Play</div>
+                  <button
+                    onClick={handleNewsletterSubmit}
+                    className="w-full px-4 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-semibold rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/25"
+                  >
+                    Subscribe
+                  </button>
+                </div>
+
+                {/* Social Media */}
+                <div className="mt-8">
+                  <h4 className="text-lg font-semibold mb-4 text-white">Follow Us</h4>
+                  <div className="flex space-x-4">
+                    {[
+                      { Icon: Facebook, href: '#', color: 'hover:text-blue-400' },
+                      { Icon: Twitter, href: '#', color: 'hover:text-sky-400' },
+                      { Icon: Instagram, href: '#', color: 'hover:text-pink-400' },
+                      { Icon: Youtube, href: '#', color: 'hover:text-red-400' }
+                    ].map(({ Icon, href, color }, index) => (
+                      <a
+                        key={index}
+                        href={href}
+                        className={`p-2 bg-white/10 backdrop-blur-md rounded-xl text-gray-400 ${color} transition-all duration-300 hover:scale-110 hover:bg-white/20`}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </a>
+                    ))}
                   </div>
-                </button>
-              </div>
-            </div>
-            <div className="text-8xl opacity-20">📱</div>
-          </div>
-        </div>
-
-        {/* Bottom Footer */}
-        <div className="border-t border-white/10 pt-8">
-          <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
-            <div className="flex flex-col sm:flex-row items-center gap-6">
-              <p className="text-gray-400 text-sm">
-                © 2024 AutoVerse Inc. All rights reserved.
-              </p>
-              <div className="flex items-center space-x-1 text-sm text-gray-400">
-                <span>🔒</span>
-                <span>Your data is protected with 256-bit SSL encryption</span>
-              </div>
-            </div>
-            
-            <div className="flex flex-wrap justify-center gap-6">
-              {[
-                'Privacy Policy',
-                'Terms of Service', 
-                'Cookie Policy',
-                'Accessibility',
-                'Sitemap'
-              ].map((item, index) => (
-                <a
-                  key={index}
-                  href="#"
-                  className="text-gray-400 hover:text-orange-400 text-sm transition-colors duration-300 relative group"
-                >
-                  {item}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-orange-400 transition-all duration-300 group-hover:w-full"></span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Trust Indicators */}
-        <div className="mt-8 pt-8 border-t border-white/10">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="flex flex-wrap items-center gap-8">
-              <div className="flex items-center text-gray-400 text-sm">
-                <span className="text-green-400 mr-2">🛡️</span>
-                Secure Payments
-              </div>
-              <div className="flex items-center text-gray-400 text-sm">
-                <span className="text-blue-400 mr-2">🏆</span>
-                Award Winning Service
-              </div>
-              <div className="flex items-center text-gray-400 text-sm">
-                <span className="text-yellow-400 mr-2">⭐</span>
-                4.9/5 Customer Rating
-              </div>
-            </div>
-            
-            <div className="flex items-center space-x-4 text-gray-400 text-sm">
-              <span>Powered by</span>
-              <div className="flex space-x-2">
-                <span className="bg-white/10 px-3 py-1 rounded-full">AI</span>
-                <span className="bg-white/10 px-3 py-1 rounded-full">Blockchain</span>
-                <span className="bg-white/10 px-3 py-1 rounded-full">IoT</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Floating Back to Top Button */}
+      {/* Bottom Bar */}
+      <div className="relative z-10 border-t border-white/10 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            className={`flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 transition-all duration-500 ${
+              isVisible ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{ transitionDelay: '800ms' }}
+          >
+            <div className="text-gray-400 text-center md:text-left">
+              <p className="flex items-center justify-center md:justify-start space-x-1">
+                <span>© 2025 CarHub. Made with</span>
+                <Heart className="h-4 w-4 text-red-400 animate-pulse" />
+                <span>for car enthusiasts</span>
+              </p>
+            </div>
+            
+            <div className="flex space-x-6 text-sm">
+              <a href="#" className="text-gray-400 hover:text-white transition-colors duration-300">
+                Privacy Policy
+              </a>
+              <a href="#" className="text-gray-400 hover:text-white transition-colors duration-300">
+                Terms of Service
+              </a>
+              <a href="#" className="text-gray-400 hover:text-white transition-colors duration-300">
+                Cookie Policy
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll to Top Button */}
       <button
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-r from-orange-400 to-purple-500 rounded-full flex items-center justify-center text-2xl shadow-lg hover:shadow-orange-400/30 hover:scale-110 transition-all duration-300 z-50"
-        title="Back to Top"
+        onClick={scrollToTop}
+        className={`fixed bottom-8 right-8 p-3 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white rounded-full shadow-lg transition-all duration-300 hover:scale-110 z-50 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}
       >
-        ⬆️
+        <ArrowUp className="h-5 w-5" />
       </button>
-
-      <style jsx>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          33% { transform: translateY(-10px) rotate(0.5deg); }
-          66% { transform: translateY(5px) rotate(-0.5deg); }
-        }
-
-        @keyframes pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.5; }
-        }
-
-        .animate-float {
-          animation: float 6s ease-in-out infinite;
-        }
-
-        .animate-pulse-slow {
-          animation: pulse 3s ease-in-out infinite;
-        }
-      `}</style>
     </footer>
   );
-};
-
-export default CarHubFooter;
+}
