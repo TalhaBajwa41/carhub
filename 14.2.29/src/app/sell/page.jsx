@@ -2,17 +2,38 @@
 'use client';
 
 import { useState } from 'react';
-
 export default function SellPage() {
   const [photos, setPhotos] = useState([]);
+  const [preview, setPreview] = useState([]);
 
   const handlePhotoUpload = (e) => {
     const files = Array.from(e.target.files);
-    setPhotos(files.map((file) => URL.createObjectURL(file)));
+    setPhotos(files);
+    setPreview(files.map((file) => URL.createObjectURL(file)));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    photos.forEach((photo) => formData.append("photos", photo));
+
+    const res = await fetch("/api/cars", {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = await res.json();
+    if (data.success) {
+      alert("Car submitted successfully!");
+    } else {
+      alert("Error: " + data.error);
+    }
   };
 
   return (
     <div className="min-h-screen bg-gray-950 text-gray-100">
+      
       {/* Hero Section */}
       <section className="relative flex flex-col items-center justify-center text-center px-6 py-20 bg-gradient-to-r from-cyan-500/20 to-blue-500/10">
         <h1 className="text-4xl md:text-6xl font-bold mb-4">
@@ -48,17 +69,21 @@ export default function SellPage() {
             Provide your car details and upload photos — we’ll get you the best offers within minutes.
           </p>
         </div>
-        <form className="max-w-3xl mx-auto bg-gray-950 border border-gray-800 rounded-2xl p-6 space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          className="max-w-3xl mx-auto bg-gray-950 border border-gray-800 rounded-2xl p-6 space-y-4"
+        >
           {/* Car Details */}
           <div className="grid md:grid-cols-2 gap-4">
-            <input placeholder="Car Make" className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 w-full" />
-            <input placeholder="Car Model" className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 w-full" />
-            <input placeholder="Year" className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 w-full" />
-            <input placeholder="Mileage (km)" className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 w-full" />
+            <input name="make" placeholder="Car Make" className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 w-full" />
+            <input name="model" placeholder="Car Model" className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 w-full" />
+            <input name="year" type="number" placeholder="Year" className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 w-full" />
+            <input name="mileage" type="number" placeholder="Mileage (km)" className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 w-full" />
           </div>
 
           {/* Additional Details */}
           <textarea
+            name="details"
             placeholder="Additional Details"
             className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 w-full min-h-[100px]"
           />
@@ -68,6 +93,7 @@ export default function SellPage() {
             <label className="block mb-2 text-gray-300">Upload Car Photos</label>
             <input
               type="file"
+              name="photos"
               multiple
               accept="image/*"
               onChange={handlePhotoUpload}
@@ -75,9 +101,9 @@ export default function SellPage() {
             />
 
             {/* Preview */}
-            {photos.length > 0 && (
+            {preview.length > 0 && (
               <div className="mt-4 grid grid-cols-2 md:grid-cols-3 gap-4">
-                {photos.map((src, i) => (
+                {preview.map((src, i) => (
                   <img
                     key={i}
                     src={src}
@@ -90,8 +116,11 @@ export default function SellPage() {
           </div>
 
           {/* Submit */}
-          <button className="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-semibold py-3 rounded-lg">
-            Get Offers
+          <button
+            type="submit"
+            className="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-semibold py-3 rounded-lg"
+          >
+            Submit Car
           </button>
         </form>
       </section>

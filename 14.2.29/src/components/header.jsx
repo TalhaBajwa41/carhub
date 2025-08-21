@@ -20,6 +20,7 @@ export default function CarHubHeader() {
     { label: 'Finance', href: '/finance' },
     { label: 'Reviews', href: '/reviews' },
     { label: 'News', href: '/news' },
+     { label: 'Contact', href: '/contact' },
   ];
 
 
