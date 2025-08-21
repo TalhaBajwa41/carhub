@@ -14,7 +14,14 @@ export default function CarHubHeader() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = [<a href="/buy"> buy</a>, 'Sell', 'Finance', 'Reviews', 'News'];
+  const navItems = [
+    { label: 'Buy', href: '/buy' },
+    { label: 'Sell', href: '/sell' },
+    { label: 'Finance', href: '/finance' },
+    { label: 'Reviews', href: '/reviews' },
+    { label: 'News', href: '/news' },
+  ];
+
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden">
@@ -26,9 +33,8 @@ export default function CarHubHeader() {
       </div>
 
       {/* Navigation */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? 'bg-slate-900/95 backdrop-blur-md shadow-xl' : 'bg-transparent'
-      }`}>
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-slate-900/95 backdrop-blur-md shadow-xl' : 'bg-transparent'
+        }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
@@ -42,16 +48,16 @@ export default function CarHubHeader() {
               </span>
             </div>
 
-            {/* Desktop Navigation */}
+            {/* // Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
               {navItems.map((item, index) => (
                 <a
-                  key={item}
-                  href="#"
+                  key={item.href}
+                  href={item.href}
                   className="text-gray-300 hover:text-white transition-all duration-300 relative group py-2"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  {item}
+                  {item.label}
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-400 group-hover:w-full transition-all duration-300"></span>
                 </a>
               ))}
@@ -73,18 +79,19 @@ export default function CarHubHeader() {
         </div>
 
         {/* Mobile Menu */}
-        <div className={`md:hidden transition-all duration-500 overflow-hidden ${
-          isMenuOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'
-        }`}>
-          <div className="px-4 py-4 space-y-2 bg-slate-900/95 backdrop-blur-md">
+        <div className={`md:hidden transition-all duration-500 overflow-hidden ${isMenuOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'
+          }`}>
+        {/* // Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item, index) => (
               <a
-                key={item}
-                href="#"
-                className="block px-4 py-3 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
-                style={{ animationDelay: `${index * 50}ms` }}
+                key={item.href}
+                href={item.href}
+                className="text-gray-300 hover:text-white transition-all duration-300 relative group py-2"
+                style={{ animationDelay: `${index * 100}ms` }}
               >
-                {item}
+                {item.label}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-400 group-hover:w-full transition-all duration-300"></span>
               </a>
             ))}
           </div>
@@ -102,7 +109,7 @@ export default function CarHubHeader() {
                 Dream Car
               </span>
             </h1>
-            
+
             <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto animate-slide-up delay-300">
               Discover thousands of premium vehicles from trusted dealers and private sellers
             </p>
